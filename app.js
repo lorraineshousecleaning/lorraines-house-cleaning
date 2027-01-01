@@ -73,3 +73,73 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+// 5) Flow upgrades: mobile menu, gentle reveal, active nav, prefetch.
+(function () {
+  "use strict";
+  var page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll("nav.links a").forEach(function (a) {
+    if (a.getAttribute("href") === page) a.classList.add("current");
+  });
+  // Mobile menu (pages were hidden on phones before — now one tap away)
+  var nav = document.querySelector("header.site .nav");
+  if (nav && !document.getElementById("menu-btn")) {
+    var btn = document.createElement("button");
+    btn.id = "menu-btn"; btn.type = "button"; btn.setAttribute("aria-label", "Open menu");
+    btn.setAttribute("aria-expanded", "false"); btn.innerHTML = "<span></span><span></span><span></span>";
+    var panel = document.createElement("nav");
+    panel.id = "menu-panel"; panel.setAttribute("aria-label", "Menu");
+    panel.innerHTML = [
+      ["index.html","🏠 Home"],["services.html","✨ Services"],["calculator.html","🧮 Quote Calculator"],
+      ["schedule.html","🗓️ Schedule a Clean"],["about.html","🌿 About Lorraine & Jake"],
+      ["faq.html","❓ FAQ"],["contact.html","📍 Contact, Hours & Areas"],
+      ["tel:+12106398695","📞 Call 210-639-8695"]
+    ].map(function (i) {
+      return '<a href="' + i[0] + '"' + (i[0] === page ? ' class="current"' : "") + ">" + i[1] + "</a>";
+    }).join("");
+    nav.appendChild(btn);
+    nav.parentNode.appendChild(panel);
+    btn.addEventListener("click", function () {
+      var open = panel.classList.toggle("open");
+      btn.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    panel.addEventListener("click", function () { panel.classList.remove("open"); btn.classList.remove("open"); });
+  }
+  // Gentle reveal as sections scroll into view (respects reduced motion)
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll("section .card, section .step, section .band, .section-head, details");
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (t) { t.classList.add("reveal"); io.observe(t); });
+  }
+  // Prefetch other pages when idle so taps feel instant
+  var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1200); };
+  idle(function () {
+    ["services.html","calculator.html","schedule.html","about.html","faq.html","contact.html"].forEach(function (p) {
+      if (p === page) return;
+      var l = document.createElement("link"); l.rel = "prefetch"; l.href = p; document.head.appendChild(l);
+    });
+  });
+  // Carry calculator estimate into the schedule page
+  if (page === "schedule.html") {
+    var q = new URLSearchParams(location.search);
+    var svc = q.get("service"), est = q.get("estimate");
+    if (svc) {
+      var sel = document.getElementById("s-service");
+      if (sel) Array.prototype.forEach.call(sel.options, function (o) {
+        if (o.text.toLowerCase().indexOf(svc.toLowerCase().slice(0, 8)) > -1) sel.value = o.text;
+      });
+    }
+    if (est) {
+      var notes = document.getElementById("s-notes");
+      if (notes && !notes.value) notes.value = "Calculator estimate: " + est + ". ";
+      var status = document.getElementById("s-status");
+      if (status) status.textContent = "Your calculator estimate (" + est + ") is attached — just pick a date.";
+    }
+  }
+})();

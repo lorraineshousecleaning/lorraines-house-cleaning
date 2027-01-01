@@ -83,6 +83,8 @@ function calc(){
 }
 ['change','input'].forEach(function(ev){document.getElementById('calc-form').addEventListener(ev,calc)});
 calc();
+function syncSchedule(){var r=calc();document.getElementById('c-schedule').href='schedule.html?service='+encodeURIComponent(r.label)+'&estimate='+encodeURIComponent('$'+r.lo+'-$'+r.hi);}
+document.getElementById('calc-form').addEventListener('change',syncSchedule);syncSchedule();
 document.getElementById('c-text').addEventListener('click',function(){
  var r=calc();
  var msg="Hi Lorraine's House Cleaning! I used your quote calculator.\nService: "+r.label+"\nHome: "+beds.options[beds.selectedIndex].text+" bed / "+baths.value+" bath\nAdd-ons: "+(r.addons.join(', ')||'None')+"\nEstimate shown: $"+r.lo+"-$"+r.hi+"\nI'd like to confirm my exact quote.";

@@ -144,3 +144,23 @@ footer h3{color:#fdfaf0!important}
 .appbar a.active{color:var(--teal);background:#eef0dd}
 .sprig{display:block;margin:0 auto 14px;color:var(--teal)}
 @media(max-width:860px){.hero-grid{text-align:center}.lede{margin-inline:auto}.cta-row,.trust{justify-content:center}}
+
+/* Flow polish: menu, reveal, active states, comfortable taps */
+section{scroll-margin-top:84px}
+nav.links a.current{color:var(--teal);border-bottom:2px solid var(--gold)}
+#menu-btn{display:none;background:none;border:0;cursor:pointer;padding:10px;margin-left:auto}
+#menu-btn span{display:block;width:26px;height:3px;background:var(--teal);border-radius:3px;margin:5px 0;transition:.25s}
+#menu-btn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#menu-btn.open span:nth-child(2){opacity:0}
+#menu-btn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#menu-panel{display:none;flex-direction:column;gap:2px;padding:6px 4% 16px}
+#menu-panel.open{display:flex}
+#menu-panel a{padding:13px 14px;border-radius:12px;font-weight:700;color:var(--ink);background:#fffdf4;border:1px solid #e9e0c6}
+#menu-panel a.current{background:#eef0dd;color:var(--teal)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.btn:active{transform:scale(.98)}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:6px}
+@media(max-width:860px){#menu-btn{display:block}nav.links .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;opacity:1;transform:none}}
