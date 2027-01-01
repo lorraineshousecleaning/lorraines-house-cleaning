@@ -1,23 +1,59 @@
 {
   "name": "Lorraine's House Cleaning",
   "short_name": "Lorraine's Cleaning",
-  "description": "House cleaning in San Antonio, TX — deep, recurring, move-in/out, Airbnb & office cleans. Get a free quote in a minute.",
+  "description": "House cleaning in San Antonio, TX \u2014 deep, recurring, move-in/out, Airbnb & office cleans. Get a free quote in a minute.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fffaf1",
-  "theme_color": "#0f5b52",
+  "background_color": "#f7efe0",
+  "theme_color": "#22392f",
   "lang": "en",
-  "categories": ["lifestyle", "business"],
+  "categories": [
+    "lifestyle",
+    "business"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Get a free quote", "url": "./quote.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Services", "url": "./services.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Get a free quote",
+      "url": "./quote.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "url": "./services.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
