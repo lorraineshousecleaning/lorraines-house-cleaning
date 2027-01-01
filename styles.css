@@ -116,3 +116,31 @@ header.site{border-bottom:3px double var(--gold)}
 .btn{border-radius:999px}
 .band{border-radius:12px;border:1px solid #3d5a45}
 footer{border-top:3px double var(--gold)}
+
+/* Pastoral style (from Laura's Wix template reference): ivory, deep green serif, tan sections */
+:root{--ink:#123f30;--teal:#0b4f3a;--teal2:#14634a;--sage:#e7dfc8;--cream:#faf6e9;--paper:#fffdf4;--gold:#b98a44;--gold2:#e6d3a3;--muted:#4d6357;--line:#ddd3b8}
+body{background:var(--cream)}
+header.site{background:rgba(250,246,233,.96);border-bottom:none;box-shadow:0 8px 28px rgba(11,79,58,.10);border-radius:0 0 20px 20px}
+.brand{color:var(--teal)}
+h1,h2,h3{color:var(--teal)}
+.hero{background:linear-gradient(180deg,#dfe9e4 0%,#f3ecd7 55%,var(--cream) 100%);border-bottom:none}
+.eyebrow{background:transparent;border:none;color:var(--teal2);letter-spacing:.18em}
+.section-head{margin-inline:auto;text-align:center}
+section.alt{background:#efe4c8;border-block:none}
+.card,details,form.quote,.install{background:var(--paper);border:1px solid #e9e0c6;border-radius:18px;box-shadow:0 10px 28px rgba(11,79,58,.07)}
+.card .icon{background:#eef0dd}
+.step{background:#fffdf4;border:1px solid #e9e0c6;border-radius:18px}
+.btn-primary{background:var(--teal);color:#fdfaf0;box-shadow:0 10px 24px rgba(11,79,58,.28)}
+.btn-gold{background:#e6d3a3;color:#123f30}
+.btn-ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.chip{background:#fffdf4;border-radius:14px}
+.band{background:linear-gradient(140deg,#0b4f3a,#07382a);border:none;border-radius:22px}
+.band h2{color:#fdfaf0}
+footer{background:#07382a;color:#e7dfc8;border-top:none}
+footer h3{color:#fdfaf0!important}
+.hero-card{border-radius:22px;border:1px solid #e9e0c6}
+.hero-card .art{border-radius:16px}
+.appbar{background:rgba(250,246,233,.97)!important;border-top:1px solid #e9e0c6}
+.appbar a.active{color:var(--teal);background:#eef0dd}
+.sprig{display:block;margin:0 auto 14px;color:var(--teal)}
+@media(max-width:860px){.hero-grid{text-align:center}.lede{margin-inline:auto}.cta-row,.trust{justify-content:center}}
