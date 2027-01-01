@@ -13,7 +13,7 @@
 <meta property="og:title" content="Contact, Hours & Service Areas | Lorraine's House Cleaning — San Antonio, TX"><meta property="og:description" content="Contact Lorraine's House Cleaning in San Antonio: call/text 210-639-8695 or 210-995-2933. Hours Mon–Fri 8am–6pm, weekends by appointment. Serving San Antonio & surrounding areas.">
 <meta property="og:url" content="https://lorraineshousecleaning.com/contact.html">
 <meta property="og:image" content="https://lorraineshousecleaning.com/icon-512.png">
-<link rel="stylesheet" href="styles.css"></head><body>
+<link rel="stylesheet" href="styles.css"><style>.town-label{background:rgba(255,255,255,.92);border:1px solid #bfe3da;color:#0b5563;font-weight:700;font-size:11px;border-radius:999px;padding:2px 8px;box-shadow:none}.town-label:before{display:none}</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
 <a class="brand" href="index.html"><img src="logo-badge.jpg" alt="Lorraine's House Cleaning logo — Consider It Clean" width="44" height="44"><span>Lorraine's House Cleaning<small>San Antonio, Texas</small></span></a>
@@ -71,9 +71,8 @@
  var map=L.map(el,{scrollWheelZoom:false}).setView(center,10);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  var towns=[["San Antonio",29.4241,-98.4936],["Boerne",29.7947,-98.732],["Floresville",29.132,-98.16],["Pleasanton",28.966,-98.486],["Cibolo",29.539,-98.231],["Schertz",29.552,-98.27],["Leon Valley",29.495,-98.61],["Helotes",29.578,-98.689],["Converse",29.518,-98.316],["Alamo Heights",29.482,-98.466],["Fair Oaks Ranch",29.744,-98.642],["Elmendorf",29.242,-98.343]];
- towns.forEach(function(t){L.marker([t[1],t[2]]).addTo(map).bindPopup("<strong>"+t[0]+"</strong><br>Lorraine's House Cleaning<br>Call/text 210-639-8695");});
+ towns.forEach(function(t){L.circleMarker([t[1],t[2]],{radius:9,color:"#ffffff",weight:2,fillColor:"#0e7c86",fillOpacity:1}).addTo(map).bindTooltip(t[0],{permanent:true,direction:"top",offset:[0,-8],className:"town-label"}).bindPopup("<strong>"+t[0]+"</strong><br>Lorraine's House Cleaning<br>Call/text 210-639-8695");});
  map.fitBounds(towns.map(function(t){return [t[1],t[2]];}),{padding:[30,30]});
- map.fitBounds(area.getBounds(),{padding:[18,18]});
 })();
 </script><section style="padding-top:0"><div class="wrap"><div class="band" style="text-align:center">
 <h2>Ready for a cleaner, happier home?</h2><p style="margin-inline:auto">Get your estimate in a minute, then pick your day — we'll confirm by text.</p>
