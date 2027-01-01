@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House Cleaning Quote Calculator — San Antonio | Lorraine's House Cleaning</title><meta name="description" content="Instant house cleaning estimate for San Antonio homes: pick your service, bedrooms, bathrooms and add-ons, see your price range, then text or schedule in a minute.">
+<link rel="canonical" href="https://lorraineshousecleaning.com/calculator.html">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#22392f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lorraine's Cleaning">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lorraine's House Cleaning">
+<meta property="og:title" content="House Cleaning Quote Calculator — San Antonio | Lorraine's House Cleaning"><meta property="og:description" content="Instant house cleaning estimate for San Antonio homes: pick your service, bedrooms, bathrooms and add-ons, see your price range, then text or schedule in a minute.">
+<meta property="og:url" content="https://lorraineshousecleaning.com/calculator.html">
+<meta property="og:image" content="https://lorraineshousecleaning.com/icon-512.png">
+<link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="logo-badge.jpg" alt="Lorraine's House Cleaning logo — Consider It Clean" width="44" height="44"><span>Lorraine's House Cleaning<small>San Antonio, Texas</small></span></a>
+<nav class="links" aria-label="Main"><a href="services.html">Services</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="calculator.html">Quote Calculator</a><a class="btn btn-primary btn-sm" href="schedule.html">Schedule</a></nav>
+</div></header><main id="main">
+<section><div class="wrap quote-layout">
+<div><span class="eyebrow">Quote calculator</span>
+<h1 style="font-size:clamp(2rem,4.5vw,3rem)">What's my clean going to cost?</h1>
+<p class="lede">Answer a few questions and see an honest estimate range right away — no email required. Your final price is always confirmed by text before we start, based on your home's size and condition.</p>
+<div class="trust" style="flex-direction:column;gap:8px"><span>Free, no-obligation estimate</span><span>Recurring cleans save 5–15%</span><span>Final price confirmed before we clean</span></div></div>
+<form class="quote" id="calc-form">
+<div class="field"><label for="c-service">Type of clean</label><select id="c-service">
+<option value="recurring">Recurring / Regular Clean</option>
+<option value="onetime">One-Time / As-Needed Clean</option>
+<option value="deep" selected>First-Time / Deep Clean</option>
+<option value="move">Move-In / Move-Out Clean</option>
+<option value="airbnb">Airbnb Turnover</option>
+<option value="kitchen">Kitchen Deep Cleaning only</option>
+<option value="bathroom">Bathroom Deep Cleaning only</option>
+</select></div>
+<div class="row2"><div class="field"><label for="c-beds">Bedrooms</label><select id="c-beds"><option value="0">Studio</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5+</option></select></div>
+<div class="field"><label for="c-baths">Bathrooms</label><select id="c-baths"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4+</option></select></div></div>
+<div class="field" id="c-freq-wrap"><label for="c-freq">How often?</label><select id="c-freq"><option value="0">One time</option><option value="0.15">Weekly (save 15%)</option><option value="0.10">Bi-weekly (save 10%)</option><option value="0.05">Monthly (save 5%)</option></select></div>
+<div class="field"><label>Add-ons</label><div class="addons">
+<label><input type="checkbox" class="c-addon" value="35" data-name="Inside oven">Inside oven +$35</label>
+<label><input type="checkbox" class="c-addon" value="35" data-name="Inside fridge">Inside fridge +$35</label>
+<label><input type="checkbox" class="c-addon" value="40" data-name="Windows">Windows +$40</label>
+<label><input type="checkbox" class="c-addon" value="20" data-name="Laundry">Laundry +$20</label>
+<label><input type="checkbox" class="c-addon" value="15" data-name="Dishes">Dishes +$15</label>
+<label><input type="checkbox" class="c-addon" value="40" data-name="Organization">Organization +$40</label>
+<label><input type="checkbox" class="c-addon" value="60" data-name="Carpet cleaning">Carpet cleaning +$60</label>
+<label><input type="checkbox" class="c-addon" value="99" data-name="Pressure washing">Pressure washing +$99</label>
+</div></div>
+<div class="band" style="padding:22px;text-align:center">
+<div style="font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#e3c98f;font-weight:800">Your estimate</div>
+<div id="c-result" style="font-family:Georgia,serif;font-size:2.2rem;font-weight:700;margin:6px 0">—</div>
+<div id="c-detail" style="color:#e9dec6;font-size:.95rem"></div></div>
+<p class="fine" style="margin-top:12px">Estimate only — final price depends on home size, condition, and priorities, and is confirmed by text before your clean. No surprises.</p>
+<div class="cta-row"><button class="btn btn-primary" type="button" id="c-text" style="flex:1">💬 Text this quote to us</button>
+<a class="btn btn-gold" href="schedule.html" id="c-schedule" style="flex:1">🗓️ Schedule it</a></div>
+</form></div></section>
+<script>
+(function(){
+var svc=document.getElementById('c-service'),beds=document.getElementById('c-beds'),baths=document.getElementById('c-baths'),
+freq=document.getElementById('c-freq'),freqWrap=document.getElementById('c-freq-wrap'),
+result=document.getElementById('c-result'),detail=document.getElementById('c-detail');
+function calc(){
+ var b=+beds.value, ba=+baths.value, base;
+ if(svc.value==='kitchen') base=95;
+ else if(svc.value==='bathroom') base=65+25*ba;
+ else{
+   base=105+25*Math.max(0,b-1)+20*Math.max(0,ba-1)+(b===0?-15:0);
+   var mult={recurring:1,onetime:1.15,deep:1.7,move:1.8,airbnb:1.1}[svc.value];
+   base*=mult;
+ }
+ freqWrap.style.display=(svc.value==='recurring')?'block':'none';
+ var disc=(svc.value==='recurring')?+freq.value:0;
+ base*= (1-disc);
+ var addons=[],sum=0;
+ document.querySelectorAll('.c-addon:checked').forEach(function(x){sum+=+x.value;addons.push(x.dataset.name)});
+ var total=base+sum;
+ var lo=Math.round(total*0.88/5)*5, hi=Math.round(total*1.15/5)*5;
+ result.textContent='$'+lo+' – $'+hi;
+ var label=svc.options[svc.selectedIndex].text;
+ detail.textContent=label+' · '+(b===0?'Studio':b+' bed')+' / '+ba+' bath'+(addons.length?' · '+addons.join(', '):'');
+ return {lo:lo,hi:hi,label:label,addons:addons};
+}
+['change','input'].forEach(function(ev){document.getElementById('calc-form').addEventListener(ev,calc)});
+calc();
+document.getElementById('c-text').addEventListener('click',function(){
+ var r=calc();
+ var msg="Hi Lorraine's House Cleaning! I used your quote calculator.\nService: "+r.label+"\nHome: "+beds.options[beds.selectedIndex].text+" bed / "+baths.value+" bath\nAdd-ons: "+(r.addons.join(', ')||'None')+"\nEstimate shown: $"+r.lo+"-$"+r.hi+"\nI'd like to confirm my exact quote.";
+ location.href='sms:+12106398695?&body='+encodeURIComponent(msg);
+});
+})();
+</script></main><footer><div class="wrap foot-grid">
+<div><h3 style="color:#fff">Lorraine's House Cleaning</h3><p>Locally owned husband-and-wife team serving San Antonio, TX and surrounding areas. Mon–Fri 8am–6pm · Weekends by appointment.</p></div>
+<div><h3 style="color:#fff">Contact</h3><p>📞 <a href="tel:+12106398695">210-639-8695</a><br>📞 <a href="tel:+12109952933">210-995-2933</a><br>✉️ <a href="mailto:Lorraineahousecleaning13@gmail.com">Lorraineahousecleaning13@gmail.com</a></p></div>
+<div><h3 style="color:#fff">Explore</h3><p><a href="index.html">Home</a> · <a href="services.html">Services</a> · <a href="about.html">About</a><br><a href="faq.html">FAQ</a> · <a href="contact.html">Contact &amp; Hours</a><br><a href="calculator.html">Quote Calculator</a> · <a href="schedule.html">Schedule a Clean</a></p></div></div>
+<div class="wrap"><p class="fine" style="color:#c9b183">© <span id="year"></span> Lorraine's House Cleaning · San Antonio, Texas</p></div></footer>
+<nav class="appbar" aria-label="App"><a href="index.html"><span>🏠</span>Home</a><a href="services.html"><span>✨</span>Services</a><a href="schedule.html"><span>🗓️</span>Schedule</a><a href="tel:+12106398695"><span>📞</span>Call</a></nav>
+<script src="app.js" defer></script></body></html>

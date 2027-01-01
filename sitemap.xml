@@ -4,4 +4,8 @@
   <url><loc>https://lorraineshousecleaning.com/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://lorraineshousecleaning.com/quote.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://lorraineshousecleaning.com/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lorraineshousecleaning.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://lorraineshousecleaning.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lorraineshousecleaning.com/calculator.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://lorraineshousecleaning.com/schedule.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

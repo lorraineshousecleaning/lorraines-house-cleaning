@@ -36,8 +36,18 @@
   ],
   "shortcuts": [
     {
-      "name": "Get a free quote",
-      "url": "./quote.html",
+      "name": "Schedule a clean",
+      "url": "./schedule.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Quote calculator",
+      "url": "./calculator.html",
       "icons": [
         {
           "src": "icon-192.png",

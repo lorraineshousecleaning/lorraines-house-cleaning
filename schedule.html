@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schedule a House Cleaning in San Antonio | Lorraine's House Cleaning</title><meta name="description" content="Request your house cleaning date and time in San Antonio in about a minute. Lorraine's House Cleaning confirms by text. Mon–Fri 8am–6pm, weekends by appointment.">
+<link rel="canonical" href="https://lorraineshousecleaning.com/schedule.html">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#22392f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lorraine's Cleaning">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lorraine's House Cleaning">
+<meta property="og:title" content="Schedule a House Cleaning in San Antonio | Lorraine's House Cleaning"><meta property="og:description" content="Request your house cleaning date and time in San Antonio in about a minute. Lorraine's House Cleaning confirms by text. Mon–Fri 8am–6pm, weekends by appointment.">
+<meta property="og:url" content="https://lorraineshousecleaning.com/schedule.html">
+<meta property="og:image" content="https://lorraineshousecleaning.com/icon-512.png">
+<link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="logo-badge.jpg" alt="Lorraine's House Cleaning logo — Consider It Clean" width="44" height="44"><span>Lorraine's House Cleaning<small>San Antonio, Texas</small></span></a>
+<nav class="links" aria-label="Main"><a href="services.html">Services</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="calculator.html">Quote Calculator</a><a class="btn btn-primary btn-sm" href="schedule.html">Schedule</a></nav>
+</div></header><main id="main">
+<section><div class="wrap quote-layout">
+<div><span class="eyebrow">Schedule request</span>
+<h1 style="font-size:clamp(2rem,4.5vw,3rem)">Pick a day — we'll handle the dirty work</h1>
+<p class="lede">Tell us when you'd like your clean. Your request opens as a ready-to-send text to us, and we confirm your appointment by text — usually the same day during business hours.</p>
+<div class="trust" style="flex-direction:column;gap:8px"><span>Mon–Fri 8am–6pm · Weekends by appointment</span><span>Free rescheduling — just text us</span><span>Prefer to talk? <a href="tel:+12106398695">210-639-8695</a></span></div>
+<p class="fine" style="margin-top:16px">After you send your request, you can also add it to your own calendar with one tap below, so it's on your phone too.</p></div>
+<form class="quote" id="schedule-form">
+<div class="field"><label for="s-name">Your name</label><input id="s-name" required autocomplete="name" placeholder="e.g. Maria G."></div>
+<div class="row2"><div class="field"><label for="s-phone">Your cell (for confirmation text)</label><input id="s-phone" required type="tel" autocomplete="tel" placeholder="210-___-____"></div>
+<div class="field"><label for="s-zip">ZIP code</label><input id="s-zip" required inputmode="numeric" autocomplete="postal-code" placeholder="782__"></div></div>
+<div class="field"><label for="s-service">Service</label><select id="s-service">
+<option>First-Time / Deep Clean</option><option>Recurring Clean</option><option>One-Time / As-Needed Clean</option>
+<option>Move-In / Move-Out Clean</option><option>Holiday / Special Event Clean</option><option>By-The-Room Clean</option>
+<option>Kitchen Deep Cleaning</option><option>Bathroom Deep Cleaning</option><option>Airbnb Clean</option><option>Commercial Office Clean</option>
+</select></div>
+<div class="row2"><div class="field"><label for="s-date">Preferred date</label><input id="s-date" type="date" required></div>
+<div class="field"><label for="s-time">Preferred start time</label><select id="s-time">
+<option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+<option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>Flexible — you pick</option>
+</select></div></div>
+<div class="field"><label for="s-notes">Anything we should know?</label><textarea id="s-notes" rows="3" placeholder="Home size, pets, gate/access notes, priorities…"></textarea></div>
+<button class="btn btn-primary" type="submit" style="width:100%">💬 Text my schedule request</button>
+<p class="fine" id="s-status" role="status"></p>
+<div class="cta-row"><button class="btn btn-ghost" type="button" id="s-gcal" style="flex:1">📅 Add to Google Calendar</button>
+<button class="btn btn-ghost" type="button" id="s-ics" style="flex:1">🍎 Add to Apple / other calendar</button></div>
+<p class="fine">Your appointment is confirmed once we text you back. The calendar buttons add a reminder to <em>your</em> calendar with our number included.</p>
+</form></div></section>
+<script>
+(function(){
+var f=document.getElementById('schedule-form');
+function val(id){return document.getElementById(id).value.trim()}
+function when(){
+ var d=val('s-date'),t=val('s-time');
+ var m=t.match(/(\d+):(\d+)\s(AM|PM)/); var h=m?+m[1]:9, min=m?+m[2]:0;
+ if(m&&m[3]==='PM'&&h<12)h+=12; if(m&&m[3]==='AM'&&h===12)h=0;
+ var start=new Date(d+'T00:00:00'); start.setHours(h,min,0,0);
+ var end=new Date(start.getTime()+3*60*60*1000);
+ return {start:start,end:end};
+}
+function fmt(dt){return dt.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'}
+function title(){return "Lorraine's House Cleaning — "+val('s-service')}
+function details(){return "Requested via lorraineshousecleaning.com. Lorraine's House Cleaning confirms by text. Call/text 210-639-8695."}
+f.addEventListener('submit',function(e){
+ e.preventDefault();
+ var lines=["Hi Lorraine's House Cleaning! I'd like to schedule a clean.",
+ "Name: "+val('s-name'),"My cell: "+val('s-phone'),"Service: "+val('s-service'),
+ "Preferred: "+val('s-date')+" at "+val('s-time'),"ZIP: "+val('s-zip'),
+ "Notes: "+(val('s-notes')||'—')];
+ document.getElementById('s-status').textContent='Opening your text app — just press send, and we will confirm by text.';
+ location.href='sms:+12106398695?&body='+encodeURIComponent(lines.join('\n'));
+});
+document.getElementById('s-gcal').addEventListener('click',function(){
+ if(!val('s-date')){alert('Pick a date first.');return}
+ var w=when();
+ var url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title())
+  +'&dates='+fmt(w.start)+'/'+fmt(w.end)+'&details='+encodeURIComponent(details())
+  +'&add='+encodeURIComponent('Lorraineahousecleaning13@gmail.com');
+ window.open(url,'_blank');
+});
+document.getElementById('s-ics').addEventListener('click',function(){
+ if(!val('s-date')){alert('Pick a date first.');return}
+ var w=when();
+ var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LorrainesHouseCleaning//EN','BEGIN:VEVENT',
+ 'UID:'+Date.now()+'@lorraineshousecleaning.com','DTSTAMP:'+fmt(new Date()),
+ 'DTSTART:'+fmt(w.start),'DTEND:'+fmt(w.end),'SUMMARY:'+title(),
+ 'DESCRIPTION:'+details(),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+ a.download='lorraines-house-cleaning.ics'; a.click();
+});
+var d=new Date(); d.setDate(d.getDate()+1);
+document.getElementById('s-date').min=d.toISOString().split('T')[0];
+})();
+</script></main><footer><div class="wrap foot-grid">
+<div><h3 style="color:#fff">Lorraine's House Cleaning</h3><p>Locally owned husband-and-wife team serving San Antonio, TX and surrounding areas. Mon–Fri 8am–6pm · Weekends by appointment.</p></div>
+<div><h3 style="color:#fff">Contact</h3><p>📞 <a href="tel:+12106398695">210-639-8695</a><br>📞 <a href="tel:+12109952933">210-995-2933</a><br>✉️ <a href="mailto:Lorraineahousecleaning13@gmail.com">Lorraineahousecleaning13@gmail.com</a></p></div>
+<div><h3 style="color:#fff">Explore</h3><p><a href="index.html">Home</a> · <a href="services.html">Services</a> · <a href="about.html">About</a><br><a href="faq.html">FAQ</a> · <a href="contact.html">Contact &amp; Hours</a><br><a href="calculator.html">Quote Calculator</a> · <a href="schedule.html">Schedule a Clean</a></p></div></div>
+<div class="wrap"><p class="fine" style="color:#c9b183">© <span id="year"></span> Lorraine's House Cleaning · San Antonio, Texas</p></div></footer>
+<nav class="appbar" aria-label="App"><a href="index.html"><span>🏠</span>Home</a><a href="services.html"><span>✨</span>Services</a><a href="schedule.html"><span>🗓️</span>Schedule</a><a href="tel:+12106398695"><span>📞</span>Call</a></nav>
+<script src="app.js" defer></script></body></html>
