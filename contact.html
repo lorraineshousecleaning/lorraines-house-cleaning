@@ -35,7 +35,29 @@
 <p><strong>San Antonio, Texas and surrounding areas.</strong></p>
 <p style="margin-top:8px">Not sure if you're in our area? Text your ZIP code to <a href="sms:+12106398695">210-639-8695</a> and we'll confirm right away. Homes, Airbnbs, and small offices welcome.</p></article>
 </div>
-</div></section><section style="padding-top:0"><div class="wrap"><div class="band" style="text-align:center">
+</div></section>
+<section class="alt" id="service-area-map"><div class="wrap">
+<div class="section-head"><span class="eyebrow">Areas we serve</span>
+<h2>San Antonio &amp; surrounding areas</h2>
+<p>This is a real, live map of San Antonio and the communities around it. The shaded circle shows our approximate service area — homes, Airbnbs, and small offices inside it are welcome. Near the edge? Text your ZIP code to <a href="sms:+12106398695">210-639-8695</a> and we'll confirm right away.</p></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<div id="area-map-contact" role="img" aria-label="Map of San Antonio, Texas and surrounding service area" style="height:440px;border-radius:20px;border:1px solid #ddd3b8;box-shadow:0 14px 36px rgba(11,79,58,.12);z-index:0"></div>
+<p class="fine" style="margin-top:10px">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Shaded area is approximate · <a href="https://www.google.com/maps/search/?api=1&amp;query=San+Antonio+TX" target="_blank" rel="noopener">Open San Antonio in Google Maps</a></p>
+<div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="sms:+12106398695?&amp;body=Hi!%20My%20ZIP%20code%20is%20____.%20Do%20you%20clean%20in%20my%20area%3F">💬 Text my ZIP to confirm</a><a class="btn btn-gold" href="schedule.html">🗓️ Schedule a clean</a></div>
+</div></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+ var el=document.getElementById("area-map-contact"); if(!el||typeof L==="undefined")return;
+ var center=[29.4241,-98.4936];
+ var map=L.map(el,{scrollWheelZoom:false}).setView(center,10);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ var area=L.circle(center,{radius:40000,color:"#0b4f3a",weight:2,fillColor:"#14634a",fillOpacity:0.16}).addTo(map);
+ area.bindPopup("<strong>Lorraine's House Cleaning</strong><br>San Antonio &amp; surrounding areas<br>Call/text 210-639-8695");
+ L.marker(center).addTo(map).bindPopup("<strong>San Antonio, Texas</strong><br>Lorraine's House Cleaning<br>Mon–Fri 8am–6pm · Weekends by appointment");
+ map.fitBounds(area.getBounds(),{padding:[18,18]});
+})();
+</script><section style="padding-top:0"><div class="wrap"><div class="band" style="text-align:center">
 <h2>Ready for a cleaner, happier home?</h2><p style="margin-inline:auto">Get your estimate in a minute, then pick your day — we'll confirm by text.</p>
 <div class="cta-row" style="justify-content:center"><a class="btn btn-gold" href="calculator.html">🧮 Quote calculator</a><a class="btn btn-ghost" href="schedule.html" style="background:#fdfaf0">🗓️ Schedule a clean</a></div>
 </div></div></section></main><footer><div class="wrap foot-grid">
