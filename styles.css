@@ -164,3 +164,39 @@ a,button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:6px}
 @media(max-width:860px){#menu-btn{display:block}nav.links .btn{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;opacity:1;transform:none}}
+
+/* ===== Fresh & Bright (organic-market look Laura chose 2026-12-31) ===== */
+:root{--ink:#1d2b1a;--teal:#4c9a06;--teal2:#f26722;--sage:#eef7e2;--cream:#ffffff;--paper:#ffffff;--gold:#7ac70c;--gold2:#ffb703;--muted:#5c6b57;--line:#e3eed8;--radius:14px;--shadow:0 10px 30px rgba(76,154,6,.13)}
+body{background:#fff;color:var(--ink);font-family:"Segoe UI",Inter,ui-sans-system,system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:"Segoe UI",Inter,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.01em;color:#173d05}
+.eyebrow{color:#4c9a06!important;letter-spacing:.14em}
+header.site{background:#7ac70c!important;border-bottom:none;box-shadow:0 4px 18px rgba(76,154,6,.35)}
+header.site .brand,header.site .brand small{color:#fff!important}
+header.site .links a{color:#fff!important;font-weight:700}
+header.site .links a.active{background:rgba(255,255,255,.22)!important;color:#fff!important}
+header.site .btn-primary{background:#fff!important;color:#3d7d04!important;box-shadow:none}
+.menu-btn{background:#fff!important;color:#3d7d04!important}
+.mobile-menu{background:#fff!important}
+.mobile-menu a{color:#173d05!important}
+.hero{background:linear-gradient(180deg,#f4fbe9,#fff)!important}
+.hero h1 .accent{color:#4c9a06!important}
+section.alt{background:#f4fbe9!important}
+.card{background:#fff!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;border-radius:14px!important}
+.card .icon{background:#eef7e2!important}
+.btn-primary{background:#7ac70c!important;color:#fff!important;box-shadow:0 10px 22px rgba(122,199,12,.4)!important;border-radius:8px!important;text-transform:uppercase;letter-spacing:.03em}
+.btn-gold{background:#f26722!important;color:#fff!important;border-radius:8px!important;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 10px 22px rgba(242,103,34,.35)!important}
+.btn-ghost{border-color:#7ac70c!important;color:#3d7d04!important;border-radius:8px!important}
+.chip{background:#eef7e2!important;color:#3d7d04!important;border:1px solid #d8ecc4!important}
+.band{background:linear-gradient(90deg,#5aa913,#7ac70c)!important;color:#fff!important}
+.band h2,.band p{color:#fff!important}
+footer{background:#173d05!important;color:#dcefd0!important}
+footer a{color:#b7e38d!important}
+.appbar{background:#fff!important;border-top:2px solid #7ac70c!important}
+.appbar a{color:#3d7d04!important}
+.step .num,.steps .step::before{background:#7ac70c!important;color:#fff!important}
+input,select,textarea{border-color:#cfe6b8!important;border-radius:8px!important}
+input:focus,select:focus,textarea:focus{outline-color:#7ac70c!important;border-color:#7ac70c!important}
+.cat-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;color:#173d05;font-weight:700;font-size:.86rem;text-align:center}
+.cat .ball{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:#f4fbe9;border:2px solid #d8ecc4;transition:.18s}
+.cat:hover .ball{transform:translateY(-3px);border-color:#7ac70c;box-shadow:0 12px 24px rgba(122,199,12,.3)}
