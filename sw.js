@@ -1,5 +1,5 @@
 // Offline support + installability. Bump VERSION when files change.
-const VERSION = "lhc-v36";
+const VERSION = "lhc-v37";
 const CORE = ["./","index.html","services.html","about.html","quote.html","offline.html","faq.html","contact.html","calculator.html","schedule.html",
   "styles.css","app.js","manifest.webmanifest",
   "tile-0.jpg","tile-1.jpg","tile-2.jpg","tile-3.jpg","tile-4.jpg","tile-5.jpg","home-banner.jpg","service-areas-banner.png","hero-collage.jpg","logo-badge.jpg","logo-icon-192.png","logo-icon-512.png","logo-apple-touch-icon.png"];

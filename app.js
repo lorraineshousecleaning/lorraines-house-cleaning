@@ -51,9 +51,11 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      var labels={first_name:"First name",last_name:"Last name",email:"Email",phone:"Phone",preferred_contact:"Preferred contact",city:"City",square_footage:"Square footage",property_type:"Property type",floors:"Floors",beds:"Bedrooms",baths:"Bathrooms",dirtiness:"Level of dirtiness",pets:"Pets",urgency:"Urgency",frequency:"Frequency",service:"Type of clean",timing:"Preferred timing",promo_code:"Promo code",military_first_responder:"Military/first responder",notes:"Notes"};
+      var labels={first_name:"First name",last_name:"Last name",email:"Email",phone:"Phone",preferred_contact:"Preferred contact",city:"City",square_footage:"Square footage",property_type:"Property type",floors:"Floors",beds:"Bedrooms",baths:"Bathrooms",dirtiness:"Level of dirtiness",pets:"Pets",urgency:"Urgency",frequency:"Frequency",service:"Type of clean",timing:"Preferred timing",promo_code:"Promo code",military_first_responder:"Military/first responder",notes:"Notes",pw_size:"Pressure washing size",pw_condition:"Pressure washing condition",win_sides:"Windows sides",win_count:"Window count",win_stories:"Window stories",win_screens:"Screens & tracks",carpet_rooms:"Carpet rooms",carpet_stairs:"Carpet stairs",carpet_stains:"Carpet stains"};
       var lines=["Hi Lorraine's House Cleaning! I'd like a free quote."];
       Object.keys(labels).forEach(function(k){var v=d.get(k);if(v)lines.push(labels[k]+": "+v);});
+      var pw=d.getAll("pw_surfaces").join(", "); if(pw)lines.push("Pressure washing surfaces: "+pw);
+      if(form.dataset.estimate)lines.push("Instant estimate shown: "+form.dataset.estimate);
       var flooring=d.getAll("flooring").join(", "); if(flooring)lines.push("Flooring: "+flooring);
       var addons=d.getAll("addons").join(", "); if(addons)lines.push("Additional services: "+addons);
       lines.push("Agreed to Terms & Privacy: Yes");
