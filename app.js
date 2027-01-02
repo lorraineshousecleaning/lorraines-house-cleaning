@@ -51,19 +51,14 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      var addons = d.getAll("addons").join(", ") || "None";
-      var lines = [
-        "Hi Lorraine's House Cleaning! I'd like a free quote.",
-        "Name: " + (d.get("name") || ""),
-        "Service: " + d.get("service"),
-        "Home: " + d.get("beds") + " bed / " + d.get("baths") + " bath",
-        "Frequency: " + d.get("frequency"),
-        "Add-ons: " + addons,
-        "Area/ZIP: " + (d.get("zip") || ""),
-        "Preferred timing: " + (d.get("timing") || "Flexible"),
-        "Notes: " + (d.get("notes") || "—")
-      ];
-      var url = "sms:" + PHONE + "?&body=" + encodeURIComponent(lines.join("\n"));
+      var labels={first_name:"First name",last_name:"Last name",email:"Email",phone:"Phone",preferred_contact:"Preferred contact",city:"City",square_footage:"Square footage",property_type:"Property type",floors:"Floors",beds:"Bedrooms",baths:"Bathrooms",dirtiness:"Level of dirtiness",pets:"Pets",urgency:"Urgency",frequency:"Frequency",service:"Type of clean",timing:"Preferred timing",promo_code:"Promo code",military_first_responder:"Military/first responder",notes:"Notes"};
+      var lines=["Hi Lorraine's House Cleaning! I'd like a free quote."];
+      Object.keys(labels).forEach(function(k){var v=d.get(k);if(v)lines.push(labels[k]+": "+v);});
+      var flooring=d.getAll("flooring").join(", "); if(flooring)lines.push("Flooring: "+flooring);
+      var addons=d.getAll("addons").join(", "); if(addons)lines.push("Additional services: "+addons);
+      lines.push("Agreed to Terms & Privacy: Yes");
+      var body=lines.join("\n");
+      var url="sms:"+PHONE+"?&body="+encodeURIComponent(body);
       var status = document.getElementById("quote-status");
       if (status) status.textContent = "Opening your text app with your quote filled in — just press send.";
       window.location.href = url;
