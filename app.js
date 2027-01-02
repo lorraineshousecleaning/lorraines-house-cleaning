@@ -87,7 +87,7 @@
     var panel = document.createElement("nav");
     panel.id = "menu-panel"; panel.setAttribute("aria-label", "Menu");
     panel.innerHTML = [
-      ["index.html","🏠 Home"],["services.html","✨ Services"],["calculator.html","🧮 Quote Calculator"],
+      ["index.html","🏠 Home"],["services.html","✨ Services"],["quote.html","🧮 Get a Quote"],
       ["schedule.html","🗓️ Schedule a Clean"],["about.html","🌿 About Lorraine & Jake"],
       ["faq.html","❓ FAQ"],["contact.html","📍 Contact, Hours & Areas"],
       ["tel:+12106398695","📞 Call 210-639-8695"]
@@ -117,7 +117,7 @@
   // Prefetch other pages when idle so taps feel instant
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1200); };
   idle(function () {
-    ["services.html","calculator.html","schedule.html","about.html","faq.html","contact.html"].forEach(function (p) {
+    ["services.html","quote.html","schedule.html","about.html","faq.html","contact.html"].forEach(function (p) {
       if (p === page) return;
       var l = document.createElement("link"); l.rel = "prefetch"; l.href = p; document.head.appendChild(l);
     });

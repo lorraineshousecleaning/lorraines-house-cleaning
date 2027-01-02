@@ -66,7 +66,7 @@
 <div class="field"><label>Stairs included?</label><select name="carpet_stairs"><option value="">Please select</option><option>No stairs</option><option>Yes — one flight</option><option>Yes — two flights</option></select></div></div>
 <div class="field"><label>Pet stains or heavy spots?</label><select name="carpet_stains"><option value="">Please select</option><option>No</option><option>Light spots</option><option>Yes — pet stains / heavy spots</option></select></div></div>
 <div id="estimate-box" style="border:2px solid #0e7c86;background:#eaf6f4;border-radius:16px;padding:18px;margin:10px 0 16px;text-align:center">
-<p style="margin:0;font-weight:700;color:#0b5563">Your instant estimate</p>
+<p style="margin:0;font-weight:700;color:#0b5563">Your instant quote</p>
 <p id="estimate-amount" style="margin:6px 0;font-size:1.9rem;font-weight:800;color:#083a42">Fill in your home details</p>
 <p id="estimate-note" class="fine" style="margin:0">Based on your home, clean type, add-ons, and city. Final price confirmed by text — charged by the job, not by the hour.</p></div>
 <div class="field"><label>Preferred timing</label><input name="timing" placeholder="e.g. Weekday mornings, before Saturday…"></div>
@@ -112,8 +112,7 @@ function estimate(){
    if(val("carpet_stairs").indexOf("one")>-1)cp+=40; if(val("carpet_stairs").indexOf("two")>-1)cp+=75;
    if(val("carpet_stains").indexOf("Yes")===0)cp+=35; total+=cp;}
  var city=val("city"); total*= (far[city]||1);
- var lo=Math.round(total*0.88/5)*5, hi=Math.round(total*1.15/5)*5;
- var txt="$"+lo+" – $"+hi;
+ var txt="$"+(Math.round(total/5)*5);
  document.getElementById("estimate-amount").textContent=txt;
  form.dataset.estimate=txt;
 }
